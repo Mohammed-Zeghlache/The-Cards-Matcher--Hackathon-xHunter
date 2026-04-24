@@ -1,0 +1,546 @@
+/* App.css - Greed Island: The Cards Matcher */
+/* Professional, clean, card-focused design */
+
+/* ──────────────────────────────────────────────────────────────
+   RESET & BASE
+─────────────────────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(145deg, #0d1117 0%, #0a0c10 100%);
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  color: #e6edf3;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   GAME WRAPPER
+─────────────────────────────────────────────────────────────── */
+.game-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   TITLE BAR
+─────────────────────────────────────────────────────────────── */
+.title-bar {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.title-bar h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f0b90b, #ffd700);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 2px;
+}
+
+.title-bar p {
+  color: #8b949e;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   SCORE PANEL - Clean & Minimal
+─────────────────────────────────────────────────────────────── */
+.score-panel {
+  background: #161b22;
+  border-radius: 16px;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  border: 1px solid #30363d;
+  backdrop-filter: blur(4px);
+}
+
+.stat-group {
+  display: flex;
+  gap: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #8b949e;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f0b90b;
+  line-height: 1;
+}
+
+.stat-value.warning {
+  color: #f85149;
+}
+
+/* Streak Pips - 3 dots matching PDF */
+.streak-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.streak-label {
+  font-size: 0.75rem;
+  color: #8b949e;
+}
+
+.streak-pips {
+  display: flex;
+  gap: 8px;
+}
+
+.pip {
+  width: 32px;
+  height: 8px;
+  background: #30363d;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.pip.active {
+  background: #f0b90b;
+  box-shadow: 0 0 8px rgba(240, 185, 11, 0.5);
+}
+
+/* Hint Toggle Button */
+.hint-toggle {
+  background: transparent;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.hint-toggle:hover {
+  border-color: #f0b90b;
+  color: #f0b90b;
+}
+
+.hint-toggle.active {
+  background: #f0b90b;
+  border-color: #f0b90b;
+  color: #0d1117;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   CARD GRID - 8x5 exactly as PDF
+─────────────────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Card */
+.card {
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Card Inner (Flip Animation) */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+  border-radius: 12px;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card Front & Back */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== FACE-DOWN CARD (THE IMPORTANT ONE) ===== */
+.card-back {
+  background: linear-gradient(145deg, #1a202c, #0f1419);
+  border: 1px solid #30363d;
+  transform: rotateY(0deg);
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Back Decoration - subtle pattern */
+.card-back::before {
+  content: "?";
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f0b90b;
+  opacity: 0.3;
+}
+
+/* ===== PROBABILITY OVERLAY - EXACTLY ON CARD ===== */
+.probability {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-family: 'Monaco', 'Courier New', monospace;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 4px 10px;
+  border-radius: 20px;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.5px;
+}
+
+/* Probability colors */
+.probability.green {
+  color: #3fb950;
+  border-left: 3px solid #3fb950;
+}
+
+.probability.yellow {
+  color: #d4a72c;
+  border-left: 3px solid #d4a72c;
+}
+
+.probability.red {
+  color: #f85149;
+  border-left: 3px solid #f85149;
+}
+
+/* ===== FACE-UP CARD ===== */
+.card-front {
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border: 2px solid #f0b90b;
+  transform: rotateY(180deg);
+  font-size: 3rem;
+  font-weight: 500;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Matched Card */
+.card.matched {
+  cursor: default;
+  filter: brightness(0.7);
+  transform: scale(0.98);
+}
+
+.card.matched .card-front {
+  border-color: #3fb950;
+  background: linear-gradient(145deg, #1a2a1a, #0f1a0f);
+}
+
+/* ===== HINT GLOW ===== */
+.card.hint .card-back {
+  border: 2px solid #3fb950;
+  box-shadow: 0 0 20px rgba(63, 185, 80, 0.4);
+  animation: hintPulse 1s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(63, 185, 80, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(63, 185, 80, 0.6); }
+}
+
+/* ===== NEN INTERFERENCE FLASH ===== */
+.card.nen-flip {
+  animation: nenFlash 0.4s ease-out;
+}
+
+@keyframes nenFlash {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.05); filter: brightness(1.5) drop-shadow(0 0 10px #f0b90b); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* Card Hover */
+.card:not(.flipped):not(.matched):hover .card-back {
+  border-color: #f0b90b;
+  transform: scale(1.02);
+  transition: all 0.15s ease;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   INTERFERENCE ALERT
+─────────────────────────────────────────────────────────────── */
+.interference-alert {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #da3633;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  z-index: 1000;
+  animation: slideDown 0.3s ease, fadeOut 0.5s ease 2s forwards;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideDown {
+  from { top: -50px; opacity: 0; }
+  to { top: 80px; opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   LOG PANEL - Hisoka Quotes
+─────────────────────────────────────────────────────────────── */
+.log-panel {
+  background: #161b22;
+  border-radius: 12px;
+  padding: 12px 16px;
+  max-height: 140px;
+  overflow-y: auto;
+  border: 1px solid #30363d;
+  font-size: 0.8rem;
+}
+
+.log-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.log-panel::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+.log-panel::-webkit-scrollbar-thumb {
+  background: #f0b90b;
+  border-radius: 4px;
+}
+
+.log-line {
+  padding: 4px 8px;
+  border-left: 3px solid transparent;
+  margin-bottom: 4px;
+  font-family: monospace;
+}
+
+.log-line.hisoka {
+  border-left-color: #f0b90b;
+  color: #ffd966;
+}
+
+.log-line.match {
+  border-left-color: #3fb950;
+  color: #a5d6a5;
+}
+
+.log-line.miss {
+  border-left-color: #f85149;
+  color: #ffaaa5;
+}
+
+.log-line.interference {
+  border-left-color: #da3633;
+  color: #ff9999;
+  animation: glitch 0.1s 2;
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   START SCREEN & MODAL
+─────────────────────────────────────────────────────────────── */
+.start-screen {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.start-desc {
+  text-align: center;
+  font-size: 1rem;
+  color: #8b949e;
+  line-height: 1.6;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.modal h2 {
+  font-size: 2rem;
+  color: #f0b90b;
+  margin-bottom: 16px;
+}
+
+.modal p {
+  color: #8b949e;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.stat-block {
+  background: #0d1117;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #21262d;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-row span:first-child {
+  color: #8b949e;
+}
+
+.stat-row span:last-child {
+  color: #f0b90b;
+  font-weight: 700;
+}
+
+/* Button */
+.btn-restart {
+  background: #f0b90b;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0d1117;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-restart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(240, 185, 11, 0.3);
+}
+
+.btn-restart:active {
+  transform: translateY(0);
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-grid {
+    gap: 8px;
+  }
+  
+  .probability {
+    font-size: 0.75rem;
+    bottom: 6px;
+    right: 6px;
+    padding: 2px 6px;
+  }
+  
+  .stat-value {
+    font-size: 1.2rem;
+  }
+  
+  .stat-group {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-grid {
+    gap: 6px;
+  }
+  
+  .card-front, .card-back {
+    font-size: 1.5rem;
+  }
+  
+  .card-back::before {
+    font-size: 1.2rem;
+  }
+  
+  .probability {
+    font-size: 0.65rem;
+    bottom: 4px;
+    right: 4px;
+    padding: 2px 5px;
+  }
+}
